@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digest — a quiet news reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1 class="wordmark">Digest</h1>
+    <p class="tagline">News from many sources, one calm feed.</p>
+  </header>
+
+  <nav class="bar" aria-label="Sections">
+    <div class="bar-inner">
+      <div class="tabs" id="categoryTabs" role="tablist" aria-label="Categories"></div>
+      <div class="library" id="libraryTabs">
+        <button class="lib-btn" data-view="bookmarks" type="button">Saved</button>
+        <button class="lib-btn" data-view="history" type="button">History</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div id="notice" class="notice" hidden></div>
+    <div id="viewHeader" class="view-header" hidden>
+      <h2 id="viewTitle"></h2>
+      <button id="clearHistory" class="text-btn" type="button" hidden>Clear history</button>
+    </div>
+    <div id="feed" class="feed" aria-live="polite"></div>
+    <div id="status" class="status" role="status"></div>
+    <div id="sentinel" aria-hidden="true"></div>
+  </main>
+
+  <dialog id="reader" class="reader" aria-labelledby="readerTitle">
+    <div class="reader-scroll">
+      <button class="close" id="readerClose" type="button" aria-label="Close reader">Close</button>
+      <article id="readerBody"></article>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
